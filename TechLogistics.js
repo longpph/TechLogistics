@@ -6,21 +6,20 @@
 function syncOrders() {
     let attempts = 0;
     const maxAttempts = 5;
-
     console.log("Bắt đầu đồng bộ...");
     while (attempts < maxAttempts) {
-        let networkError = true; // Giả lập luôn bị lỗi mạng
-        
+        let networkError = Math.random() > 0.5; // Giả lập luôn bị lỗi mạng
+
         if (networkError) {
             console.log(`Lỗi mạng lần ${attempts + 1}, thử lại...`);
-            continue; // LỖI HIỂM HÓC NẰM Ở ĐÂY!
+            attempts++;
+        } else {
+            console.log("Đồng bộ thành công!");
+            break;
         }
-        
-        console.log("Đồng bộ thành công!");
-        break;
-        attempts++; 
     }
 }
+syncOrders();
 // Cảnh báo: Nếu chạy hàm trên, trình duyệt/IDE của bạn sẽ bị treo!
 
 // NHIỆM VỤ 2: QUÉT ĐƠN HÀNG TRÙNG LẶP (Đang cực kỳ chậm)
@@ -30,10 +29,9 @@ function findDuplicateOrders(orders) {
 
     // Lỗi tối ưu: Quét lại toàn bộ mảng ở vòng lặp trong (j chạy từ 0 đến length)
     for (let i = 0; i < orders.length; i++) {
-        for (let j = 0; j < orders.length; j++) {
+        for (let j = i + 1; j < orders.length; j++) {
             iterations++;
-            // Phải tốn thêm điều kiện i !== j để không tự so sánh với chính nó
-            if (i !== j && orders[i] === orders[j]) {
+            if (orders[i] === orders[j]) {
                 if (!duplicates.includes(orders[i])) {
                     duplicates.push(orders[i]);
                 }
@@ -43,6 +41,5 @@ function findDuplicateOrders(orders) {
     console.log(`Tổng số bước lặp (Cũ): ${iterations}`);
     return duplicates;
 }
-
 const dummyOrders = ["VN123", "VN456", "VN789", "VN123", "VN999", "VN456"];
-// console.log(findDuplicateOrders(dummyOrders));
+console.log("Các đơn hàng trùng lặp là: " + findDuplicateOrders(dummyOrders));
