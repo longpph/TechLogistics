@@ -24,6 +24,7 @@ syncOrders();
 
 // NHIỆM VỤ 2: QUÉT ĐƠN HÀNG TRÙNG LẶP (Đang cực kỳ chậm)
 function findDuplicateOrders(orders) {
+    console.time("Thao tác Quét Đơn");
     let duplicates = [];
     let iterations = 0;
 
@@ -39,6 +40,7 @@ function findDuplicateOrders(orders) {
         }
     }
     console.log(`Tổng số bước lặp (Cũ): ${iterations}`);
+    console.timeEnd("Thao tác Quét Đơn");
     return duplicates;
 }
 const dummyOrders = ["VN123", "VN456", "VN789", "VN123", "VN999", "VN456"];
